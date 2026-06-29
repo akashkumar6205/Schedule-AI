@@ -1,0 +1,381 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Default: Dark Mode Variables */
+  --bg-app: #09090B;
+  --text-app: #EDEDED;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --bg-glass: rgba(255, 255, 255, 0.03);
+  --border-faint: rgba(255, 255, 255, 0.06);
+  --bg-sidebar: #0E0E10;
+  --text-sidebar-item-active: #FFFFFF;
+  --bg-sidebar-item-active: rgba(255, 255, 255, 0.1);
+  --bg-sidebar-item-hover: rgba(255, 255, 255, 0.05);
+  --bg-card: rgba(255, 255, 255, 0.02);
+  --bg-input: rgba(255, 255, 255, 0.05);
+  --border-input: rgba(255, 255, 255, 0.1);
+  --bg-pill: rgba(31, 31, 35, 0.6);
+  --bg-modal-overlay: rgba(0, 0, 0, 0.6);
+  --color-heading: #FFFFFF;
+  --bg-chat-bubble-user: #4F46E5;
+  --border-chat-bubble-user: #4F46E5;
+  --text-chat-bubble-user: #FFFFFF;
+}
+
+html.light {
+  /* Gentle, low-glare Warm Alabaster theme ("keep the light down") */
+  --bg-app: #F4F3EE;
+  --text-app: #27272A;
+  --text-secondary: #5E5E65;
+  --text-muted: #84848C;
+  --border-glass: rgba(9, 9, 11, 0.08);
+  --bg-glass: rgba(253, 252, 249, 0.82);
+  --border-faint: rgba(9, 9, 11, 0.05);
+  --bg-sidebar: #FAF9F5;
+  --text-sidebar-item-active: #18181B;
+  --bg-sidebar-item-active: rgba(9, 9, 11, 0.05);
+  --bg-sidebar-item-hover: rgba(9, 9, 11, 0.02);
+  --bg-card: #FAF9F5;
+  --bg-input: rgba(9, 9, 11, 0.02);
+  --border-input: rgba(9, 9, 11, 0.08);
+  --bg-pill: rgba(253, 252, 249, 0.85);
+  --bg-modal-overlay: rgba(0, 0, 0, 0.3);
+  --color-heading: #18181B;
+  --bg-chat-bubble-user: #4F46E5;
+  --border-chat-bubble-user: #4F46E5;
+  --text-chat-bubble-user: #FFFFFF;
+}
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  --color-glass-bg: var(--bg-glass);
+  --color-glass-border: var(--border-glass);
+  --color-glass-text: var(--text-app);
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-app);
+    @apply font-sans antialiased transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    @apply rounded-2xl transition-all duration-200;
+  }
+
+  .stitch-card {
+    background: var(--bg-glass);
+    backdrop-filter: blur(14px);
+    border: 1px dashed rgba(99, 102, 241, 0.22);
+    @apply rounded-2xl transition-all duration-300;
+    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.01), 0 4px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .stitch-card:hover {
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow: inset 0 0 16px rgba(99, 102, 241, 0.04), 0 8px 32px rgba(99, 102, 241, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .stitch-divider {
+    border-top: 1px dashed var(--border-glass);
+    margin: 1.5rem 0;
+    position: relative;
+  }
+
+  .stitch-divider::after {
+    content: '◇';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg-app);
+    padding: 0 0.75rem;
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: monospace;
+    letter-spacing: 0.1em;
+  }
+  
+  .glass-button {
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(8px);
+    color: var(--text-app);
+    @apply transition-all duration-200 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 active:scale-98;
+  }
+
+  .ai-gradient {
+    background: linear-gradient(135deg, #6366F1 0%, #A855F7 100%);
+  }
+
+  .border-faint {
+    border-color: var(--border-faint);
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: rgba(9, 9, 11, 0.1);
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(9, 9, 11, 0.2);
+}
+
+/* Global Specific Light Mode Class Overrides */
+html.light body {
+  background-color: var(--bg-app) !important;
+  color: var(--text-app) !important;
+}
+
+html.light aside {
+  background-color: var(--bg-sidebar) !important;
+  border-right-color: var(--border-faint) !important;
+}
+
+html.light .sidebar-item {
+  color: var(--text-secondary) !important;
+}
+
+html.light .sidebar-item:hover {
+  background-color: var(--bg-sidebar-item-hover) !important;
+  color: var(--text-sidebar-item-active) !important;
+}
+
+html.light .sidebar-item.bg-white\/10 {
+  background-color: var(--bg-sidebar-item-active) !important;
+  color: var(--text-sidebar-item-active) !important;
+}
+
+html.light .text-white {
+  color: var(--color-heading) !important;
+}
+
+html.light .text-\[\#EDEDED\] {
+  color: var(--text-app) !important;
+}
+
+html.light .text-\[\#D4D4D8\] {
+  color: var(--text-secondary) !important;
+}
+
+html.light .text-\[\#A1A1AA\] {
+  color: var(--text-secondary) !important;
+}
+
+html.light .text-\[\#71717A\] {
+  color: var(--text-muted) !important;
+}
+
+html.light .text-indigo-100 {
+  color: #312E81 !important;
+}
+
+html.light .bg-indigo-500\/10 {
+  background-color: rgba(99, 102, 241, 0.08) !important;
+}
+
+html.light .bg-indigo-500\/20 {
+  background-color: rgba(99, 102, 241, 0.12) !important;
+}
+
+html.light .border-indigo-500\/20 {
+  border-color: rgba(99, 102, 241, 0.18) !important;
+}
+
+html.light .border-white\/\[0\.06\] {
+  border-color: var(--border-faint) !important;
+}
+
+html.light .border-white\/\[0\.04\] {
+  border-color: rgba(9, 9, 11, 0.05) !important;
+}
+
+html.light .border-white\/10 {
+  border-color: rgba(9, 9, 11, 0.1) !important;
+}
+
+html.light .bg-white\/5 {
+  background-color: rgba(9, 9, 11, 0.04) !important;
+}
+
+html.light .bg-white\/10 {
+  background-color: rgba(9, 9, 11, 0.06) !important;
+}
+
+html.light .bg-white\/\[0\.02\] {
+  background-color: rgba(9, 9, 11, 0.02) !important;
+}
+
+html.light .bg-white\/\[0\.01\] {
+  background-color: rgba(9, 9, 11, 0.01) !important;
+}
+
+html.light .bg-\[\#1F1F23\]\/60 {
+  background-color: rgba(9, 9, 11, 0.03) !important;
+}
+
+html.light .bg-\[\#1F1F23\]\/40 {
+  background-color: rgba(9, 9, 11, 0.04) !important;
+}
+
+html.light .bg-black\/20 {
+  background-color: rgba(0, 0, 0, 0.02) !important;
+}
+
+html.light .bg-\[\#09090B\] {
+  background-color: var(--bg-app) !important;
+}
+
+html.light .bg-\[\#0E0E10\] {
+  background-color: var(--bg-sidebar) !important;
+}
+
+html.light .bg-indigo-600\/20 {
+  background-color: rgba(99, 102, 241, 0.12) !important;
+}
+
+html.light .border-indigo-500\/30 {
+  border-color: rgba(99, 102, 241, 0.2) !important;
+}
+
+html.light .bg-blue-600\/10 {
+  background-color: rgba(59, 130, 246, 0.04) !important;
+}
+
+html.light .bg-indigo-600\/10 {
+  background-color: rgba(79, 70, 229, 0.04) !important;
+}
+
+html.light .text-indigo-400 {
+  color: #4F46E5 !important;
+}
+
+html.light .text-emerald-400 {
+  color: #059669 !important;
+}
+
+html.light .bg-emerald-500\/10 {
+  background-color: rgba(16, 185, 129, 0.08) !important;
+}
+
+html.light .border-emerald-500\/20 {
+  border-color: rgba(16, 185, 129, 0.15) !important;
+}
+
+html.light .bg-red-500\/10 {
+  background-color: rgba(239, 68, 68, 0.08) !important;
+}
+
+html.light .text-red-400 {
+  color: #DC2626 !important;
+}
+
+html.light .bg-amber-500\/10 {
+  background-color: rgba(245, 158, 11, 0.08) !important;
+}
+
+html.light .text-amber-400 {
+  color: #D97706 !important;
+}
+
+html.light .text-indigo-100 {
+  color: #4F46E5 !important;
+}
+
+html.light input, html.light textarea, html.light select {
+  background-color: #FFFFFF !important;
+  border-color: rgba(9, 9, 11, 0.12) !important;
+  color: #18181B !important;
+}
+
+html.light input::placeholder, html.light textarea::placeholder {
+  color: #A1A1AA !important;
+}
+
+html.light option {
+  background-color: #FFFFFF !important;
+  color: #18181B !important;
+}
+
+html.light .glass-card .bg-white {
+  border: 1px solid rgba(9, 9, 11, 0.1) !important;
+  color: #18181B !important;
+}
+
+html.light .glass-card .bg-white:hover {
+  background-color: #F4F4F5 !important;
+}
+
+/* Custom Component Overrides for Low-Glare Light Mode */
+html.light .bg-zinc-950\/40 {
+  background-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+html.light .bg-zinc-950\/90 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+html.light .bg-\[\#18181B\] {
+  background-color: #FAF9F5 !important;
+  border-color: rgba(9, 9, 11, 0.1) !important;
+  color: #18181B !important;
+}
+
+html.light select.bg-\[\#18181B\], html.light option.bg-\[\#18181B\] {
+  background-color: #FAF9F5 !important;
+  color: #18181B !important;
+}
+
+html.light .bg-\[\#1F1F23\]\/60 {
+  background-color: rgba(9, 9, 11, 0.04) !important;
+  border-color: rgba(9, 9, 11, 0.08) !important;
+}
+
+html.light .bg-\[\#1F1F23\]\/40 {
+  background-color: rgba(9, 9, 11, 0.03) !important;
+  border-color: rgba(9, 9, 11, 0.06) !important;
+}
+
+html.light .stitch-card {
+  border-color: rgba(99, 102, 241, 0.22) !important;
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.6), 0 4px 18px rgba(0, 0, 0, 0.02) !important;
+}
+
+html.light .stitch-card:hover {
+  border-color: rgba(99, 102, 241, 0.4) !important;
+  box-shadow: inset 0 0 16px rgba(99, 102, 241, 0.05), 0 8px 24px rgba(99, 102, 241, 0.05) !important;
+}
+
+html.light .stitch-divider::after {
+  background: var(--bg-app) !important;
+  color: var(--text-muted) !important;
+}
+
+
+

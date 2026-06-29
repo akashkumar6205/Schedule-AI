@@ -1,0 +1,8 @@
+{
+  "name": "ScheduleAI",
+  "description": "An intelligent AI-powered scheduling and productivity assistant that optimizes your time through smart task prioritization and calendar management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
